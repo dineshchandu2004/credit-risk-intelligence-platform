@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  credit-risk-platform:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: credit_risk_platform_app
+    ports:
+      - "8501:8501"
+    env_file:
+      - .env
+    environment:
+      - ENVIRONMENT=production
+      - DOCKER_CONTAINER=true
+    volumes:
+      # Persist datasets, ML models, and presentation assets back to host filesystem
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./logs:/app/logs
+      - ./documents:/app/documents
+    restart: always
